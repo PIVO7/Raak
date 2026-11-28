@@ -9,7 +9,8 @@ struct ToyButtonStyle: ButtonStyle {
     var radius: CGFloat = 18
     var depth: CGFloat = 6
     var border: CGFloat = 3
-    var borderColor: Color = AppTheme.ink
+    /// `nil`: een donkerdere tint van de vulling.
+    var borderColor: Color? = nil
 
     func makeBody(configuration: Configuration) -> some View {
         // Bij depth 0 valt er niets in te zakken; dan blijft de knop stilstaan.

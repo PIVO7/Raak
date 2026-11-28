@@ -249,7 +249,7 @@ struct SettingsView: View {
             radius: m.cardCorner,
             depth: picked ? m.depth : m.shallowDepth,
             border: m.border,
-            borderColor: picked ? AppTheme.coral : AppTheme.ink
+            borderColor: picked ? AppTheme.coral : nil
         ))
         .accessibilityLabel(
             locked

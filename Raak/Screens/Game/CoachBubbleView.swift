@@ -11,11 +11,10 @@ enum CoachTour {
     }
 }
 
-/// Eén hint uit de eerste-keer-uitleg: een gele bubbel die op het juiste
-/// moment verschijnt en met een tik verdwijnt.
+/// Eén hint uit de eerste-keer-uitleg: Okki legt het uit in een gele
+/// bubbel die op het juiste moment verschijnt en met een tik verdwijnt.
 struct CoachBubbleView: View {
     let text: String
-    let icon: String
     let onDismiss: () -> Void
 
     @Environment(\.metrics) private var m
@@ -23,9 +22,8 @@ struct CoachBubbleView: View {
     var body: some View {
         Button(action: onDismiss) {
             HStack(spacing: m.gutter * 0.6) {
-                Image(systemName: icon)
-                    .font(.system(size: m.bodySize + 6, weight: .black))
-                    .foregroundStyle(AppTheme.coral)
+                OkkiView(size: m.bodySize * 3.4)
+                    .padding(.vertical, -m.gutter * 0.4)
 
                 Text(text)
                     .font(AppTheme.rounded(m.captionSize + 2, .bold))
@@ -52,12 +50,10 @@ struct CoachBubbleView: View {
     VStack(spacing: 16) {
         CoachBubbleView(
             text: "Tik op Schud tot je vloot goed ligt, en dan op Klaar!",
-            icon: "dice.fill",
             onDismiss: {}
         )
         CoachBubbleView(
             text: "Tik op een vakje in de zee van de ander om te schieten.",
-            icon: "hand.tap.fill",
             onDismiss: {}
         )
     }

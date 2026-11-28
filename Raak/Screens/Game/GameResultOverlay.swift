@@ -109,14 +109,18 @@ struct GameResultOverlay: View {
         .task { await runChoreography() }
     }
 
-    // MARK: - Kop: kroon, banner, telcijfers, recordpil
+    // MARK: - Kop: Okki, banner, telcijfers, recordpil
+
+    /// Okki juicht mee als een kind wint (of bij gelijkspel) en kijkt
+    /// verbaasd als de computer wint.
+    private var okkiMood: OkkiMood {
+        (winner?.isComputer ?? false) ? .think : .cheer
+    }
 
     private var header: some View {
         VStack(spacing: m.gutter * 0.85) {
-            Image(systemName: "crown.fill")
-                .font(.system(size: m.titleSize * 0.9, weight: .black))
-                .foregroundStyle(AppTheme.card)
-                .shadow(color: AppTheme.ink, radius: 0, y: 2)
+            OkkiView(mood: okkiMood, size: m.titleSize * 2.2)
+                .padding(.bottom, -m.gutter * 0.6)
                 .opacity(crownOn ? 1 : 0)
                 .offset(y: crownOn ? 0 : -m.gutter * 3)
                 .accessibilityHidden(true)
@@ -330,16 +334,16 @@ private struct ResultBanner: View {
             .padding(.vertical, m.gutter * 0.55)
             .toyBlock(fill: AppTheme.coral, radius: m.cellCorner, depth: m.depth, border: m.border)
             .background(alignment: .leading) {
-                RibbonTail(pointsLeading: true)
+                BannerTail(pointsLeading: true)
                     .fill(AppTheme.coral)
-                    .overlay(RibbonTail(pointsLeading: true).fill(AppTheme.ink.opacity(0.3)))
+                    .overlay(BannerTail(pointsLeading: true).fill(AppTheme.ink.opacity(0.3)))
                     .frame(width: m.gutter * 1.5, height: m.gutter * 2.2)
                     .offset(x: -m.gutter, y: m.gutter * 0.6)
             }
             .background(alignment: .trailing) {
-                RibbonTail(pointsLeading: false)
+                BannerTail(pointsLeading: false)
                     .fill(AppTheme.coral)
-                    .overlay(RibbonTail(pointsLeading: false).fill(AppTheme.ink.opacity(0.3)))
+                    .overlay(BannerTail(pointsLeading: false).fill(AppTheme.ink.opacity(0.3)))
                     .frame(width: m.gutter * 1.5, height: m.gutter * 2.2)
                     .offset(x: m.gutter, y: m.gutter * 0.6)
             }
@@ -347,7 +351,7 @@ private struct ResultBanner: View {
 }
 
 /// Lintuiteinde met een driehoekige inkeping.
-private struct RibbonTail: Shape {
+private struct BannerTail: Shape {
     var pointsLeading: Bool
 
     func path(in rect: CGRect) -> Path {
@@ -436,7 +440,7 @@ private struct PodiumBlock: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: m.cellCorner, style: .continuous)
-                        .strokeBorder(AppTheme.ink, lineWidth: m.thinBorder)
+                        .strokeBorder(AppTheme.line, lineWidth: m.thinBorder)
                 )
                 .padding(.horizontal, 4)
         }
@@ -447,11 +451,11 @@ private struct PodiumBlock: View {
         .overlay(alignment: .bottom) {
             // Binnenrand onderaan: het blok lijkt in de vloer te staan.
             Rectangle()
-                .fill(AppTheme.ink.opacity(0.16))
+                .fill(AppTheme.edge(fill))
                 .frame(height: m.depth)
         }
         .clipShape(shape)
-        .overlay(shape.strokeBorder(AppTheme.ink, lineWidth: m.border))
+        .overlay(shape.strokeBorder(AppTheme.line, lineWidth: m.border))
         .padding(.horizontal, m.gutter * 0.35)
     }
 }

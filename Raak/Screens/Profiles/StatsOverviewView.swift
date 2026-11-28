@@ -79,7 +79,7 @@ struct StatsOverviewView: View {
                     .foregroundStyle(AppTheme.amber)
                     .frame(width: m.avatarSize, height: m.avatarSize)
                     .background(Circle().fill(AppTheme.tintAmber))
-                    .overlay { Circle().strokeBorder(AppTheme.ink, lineWidth: m.thinBorder + 0.5) }
+                    .overlay { Circle().strokeBorder(AppTheme.line, lineWidth: m.thinBorder + 0.5) }
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Gezinsrecords")
