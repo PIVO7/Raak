@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// Het kenmerk van deze stijl: een gevuld blok met een inktrand, en daarachter
-/// hetzelfde blok een paar punten lager. Geen vervaging — dat leest als dikte
-/// in plaats van als schaduw.
+/// Het kenmerk van deze stijl: een gevuld blok met daarachter hetzelfde blok
+/// een paar punten lager, in een donkerdere tint van de vulling. Geen
+/// vervaging en geen zwarte lijn: dat leest als een dik, indrukbaar snoepje.
+/// Geef je geen rand- of schaduwkleur mee, dan volgt die uit de vulling.
 // MainActor omdat de standaardwaarden uit het (MainActor-)thema komen.
 @MainActor
 struct ToyBlock: ViewModifier {
@@ -10,22 +11,23 @@ struct ToyBlock: ViewModifier {
     var radius: CGFloat = 16
     var depth: CGFloat = 5
     var border: CGFloat = 3
-    var borderColor: Color = AppTheme.ink
-    var shadowColor: Color = AppTheme.ink
+    var borderColor: Color? = nil
+    var shadowColor: Color? = nil
 
     func body(content: Content) -> some View {
-        content
+        let edge = AppTheme.edge(fill)
+        return content
             .background(
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
                     .fill(fill)
             )
             .overlay {
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .strokeBorder(borderColor, lineWidth: border)
+                    .strokeBorder(borderColor ?? edge, lineWidth: border)
             }
             .background(
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(shadowColor)
+                    .fill(shadowColor ?? edge)
                     .offset(y: depth)
             )
     }
@@ -38,8 +40,8 @@ extension View {
         radius: CGFloat = 16,
         depth: CGFloat = 5,
         border: CGFloat = 3,
-        borderColor: Color = AppTheme.ink,
-        shadowColor: Color = AppTheme.ink
+        borderColor: Color? = nil,
+        shadowColor: Color? = nil
     ) -> some View {
         modifier(ToyBlock(
             fill: fill,

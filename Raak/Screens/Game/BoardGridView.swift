@@ -140,7 +140,7 @@ private struct SeaCellView: View {
 
             RoundedRectangle(cornerRadius: corner, style: .continuous)
                 .strokeBorder(
-                    isLastShot ? AppTheme.coral : AppTheme.ink.opacity(0.55),
+                    isLastShot ? AppTheme.coral : AppTheme.edge(fillColor),
                     lineWidth: isLastShot ? max(side * 0.09, 2) : max(side * 0.045, 1)
                 )
         }
@@ -183,7 +183,7 @@ struct FleetLegendView: View {
                             .fill(ship.isSunk ? AppTheme.offFill : AvatarBadge.palette[ship.kind.colorIndex % AvatarBadge.palette.count])
                             .overlay {
                                 RoundedRectangle(cornerRadius: 2.5, style: .continuous)
-                                    .strokeBorder(ship.isSunk ? AppTheme.offInk : AppTheme.ink, lineWidth: 1)
+                                    .strokeBorder(AppTheme.edge(ship.isSunk ? AppTheme.offFill : AvatarBadge.palette[ship.kind.colorIndex % AvatarBadge.palette.count]), lineWidth: 1)
                             }
                             .frame(width: m.captionSize * 0.8, height: m.captionSize * 0.8)
                     }

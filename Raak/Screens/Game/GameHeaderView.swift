@@ -41,7 +41,7 @@ struct GameHeaderView: View {
                 .padding(.horizontal, 7)
                 .padding(.vertical, 2)
                 .background(Capsule().fill(AppTheme.tintAmber))
-                .overlay(Capsule().strokeBorder(AppTheme.ink, lineWidth: 1.5))
+                .overlay(Capsule().strokeBorder(AppTheme.edge(AppTheme.tintAmber), lineWidth: 1.5))
         }
         // De ring tekent naar binnen, dus zijn dikte komt bovenop de marge.
         // Vaste 10/6 punten liet hem op een iPad tegen de letters aanlopen,

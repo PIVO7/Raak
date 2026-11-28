@@ -27,9 +27,9 @@ struct HomeView: View {
                 GeometryReader { geo in
                     ScrollView {
                         VStack(spacing: 0) {
-                            // De held zakt een stuk in de golfband: het
-                            // bootje ligt ín het water en de golflijn loopt
-                            // er achter door in plaats van eronder langs.
+                            // De held zakt een stuk in de golfband: Okki
+                            // hangt met zijn armpjes ín het water en de
+                            // golflijn loopt er achter door.
                             VStack(spacing: -m.gutter * 0.5) {
                                 HomeHeroView()
                                     .offset(y: m.gutter * 1.1)
@@ -282,7 +282,7 @@ struct HomeView: View {
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
                         .background(Capsule().fill(tint))
-                        .overlay(Capsule().strokeBorder(AppTheme.ink, lineWidth: m.thinBorder))
+                        .overlay(Capsule().strokeBorder(AppTheme.line, lineWidth: m.thinBorder))
                         .padding(.bottom, 2)
                 }
                 Text(title)
@@ -318,8 +318,8 @@ struct HomeView: View {
         .frame(maxWidth: .infinity)
         .frame(minHeight: m.tapTarget)
         .background(Capsule().fill(AppTheme.card))
-        .overlay(Capsule().strokeBorder(AppTheme.ink, lineWidth: m.thinBorder + 0.5))
-        .background(Capsule().fill(AppTheme.ink).offset(y: 3))
+        .overlay(Capsule().strokeBorder(AppTheme.line, lineWidth: m.thinBorder + 0.5))
+        .background(Capsule().fill(AppTheme.line).offset(y: 3))
     }
 }
 

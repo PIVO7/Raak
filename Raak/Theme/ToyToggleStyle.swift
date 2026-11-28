@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// De speelgoed-schakelaar: een capsule met inktrand en een knop met eigen
+/// De speelgoed-schakelaar: een capsule met zachte rand en een knop met eigen
 /// dikte — de vervanger van de iOS-toggle, die als enig systeemelement
 /// tussen de toy blocks uit de toon viel.
 @MainActor
@@ -34,13 +34,13 @@ struct ToyToggleStyle: ToggleStyle {
             Capsule()
                 .fill(isOn ? AppTheme.mint : AppTheme.offFill)
             Capsule()
-                .strokeBorder(AppTheme.ink, lineWidth: m.thinBorder)
+                .strokeBorder(AppTheme.edge(isOn ? AppTheme.mint : AppTheme.offFill), lineWidth: m.thinBorder)
 
-            // De knop als mini toy block: wit met inktrand en depth 2.
+            // De knop als mini toy block: wit met zachte rand en depth 2.
             Circle()
                 .fill(AppTheme.card)
-                .overlay { Circle().strokeBorder(AppTheme.ink, lineWidth: m.thinBorder) }
-                .background { Circle().fill(AppTheme.ink).offset(y: 2) }
+                .overlay { Circle().strokeBorder(AppTheme.line, lineWidth: m.thinBorder) }
+                .background { Circle().fill(AppTheme.line).offset(y: 2) }
                 .frame(width: knob, height: knob)
                 .padding(.horizontal, 4)
                 .padding(.bottom, 2)

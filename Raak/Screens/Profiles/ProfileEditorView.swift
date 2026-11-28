@@ -56,7 +56,7 @@ struct ProfileEditorView: View {
                 radius: m.buttonCorner,
                 depth: m.defaultButton.depth,
                 border: m.border,
-                borderColor: canSave ? AppTheme.ink : AppTheme.offInk
+                borderColor: canSave ? nil : AppTheme.offInk
             ))
             .disabled(!canSave)
             .padding(.horizontal, m.gutter * 1.4)
@@ -176,7 +176,7 @@ struct ProfileEditorFormView: View {
                     // De ring in `headline` en niet `ink`: in het nachtthema
                     // is inkt onzichtbaar op de donkere achtergrond.
                     Circle().strokeBorder(
-                        colorIndex == index ? AppTheme.headline : AppTheme.ink,
+                        colorIndex == index ? AppTheme.headline : AppTheme.edge(color),
                         lineWidth: colorIndex == index ? 3.5 : 1.5
                     )
                 }
@@ -224,7 +224,7 @@ struct ProfileEditorFormView: View {
             radius: m.cellCorner,
             depth: m.shallowDepth,
             border: m.thinBorder,
-            borderColor: picked ? AppTheme.coral : AppTheme.ink
+            borderColor: picked ? AppTheme.coral : nil
         ))
         .accessibilityLabel(label)
         .accessibilityAddTraits(picked ? .isSelected : [])

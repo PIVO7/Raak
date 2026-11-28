@@ -70,12 +70,12 @@ struct WavyBandView<Content: View>: View {
             .background(WavyBandShape(amplitude: amplitude).fill(AppTheme.tintSky))
             .overlay(alignment: .top) {
                 WaveLine()
-                    .stroke(AppTheme.ink, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .stroke(AppTheme.edge(AppTheme.tintSky), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                     .frame(height: amplitude * 2)
             }
             .overlay(alignment: .bottom) {
                 WaveLine()
-                    .stroke(AppTheme.ink, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .stroke(AppTheme.edge(AppTheme.tintSky), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                     .frame(height: amplitude * 2)
             }
     }
@@ -93,7 +93,7 @@ struct SeaBandView: View {
             .fill(AppTheme.tintSky)
             .overlay(alignment: .top) {
                 WaveLine()
-                    .stroke(AppTheme.ink, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .stroke(AppTheme.edge(AppTheme.tintSky), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                     .frame(height: amplitude * 2)
             }
             .frame(height: height)

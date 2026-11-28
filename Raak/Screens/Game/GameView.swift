@@ -35,6 +35,9 @@ struct GameView: View {
     @State private var lastOutcome: ShotOutcome?
     /// De korte knal bij een gezonken boot; verdwijnt vanzelf weer.
     @State private var showSinkCallout = false
+    /// Wie de boot liet zinken: Okki juicht voor een kind en schrikt als de
+    /// computer een boot van jou raakt.
+    @State private var sinkOkkiMood: OkkiMood = .cheer
     @State private var sinkCallout: Task<Void, Never>?
     /// De uitleg wordt aangeboden, niet opgedrongen: dit is de vraag vooraf.
     @State private var showCoachOffer = false
@@ -85,7 +88,7 @@ struct GameView: View {
             .frame(maxWidth: .infinity)
 
             if showSinkCallout {
-                SinkCalloutView()
+                SinkCalloutView(okkiMood: sinkOkkiMood)
                     .zIndex(2)
             }
 
@@ -192,6 +195,7 @@ struct GameView: View {
             winPulse += 1
             SoundPlayer.shared.play(.score)
             AccessibilityNotification.Announcement(engine.turnMessage).post()
+            sinkOkkiMood = engine.currentPlayer.isComputer ? .think : .cheer
             presentSinkCallout()
             coachAfterShot(.sunk)
         }
@@ -454,7 +458,6 @@ struct GameView: View {
                 // Boven de knoppen Schud en Klaar!.
                 CoachBubbleView(
                     text: String(localized: "Tik op Schud tot je vloot goed ligt, en dan op Klaar!"),
-                    icon: "dice.fill",
                     onDismiss: hideCoachBubble
                 )
                 .padding(.bottom, m.defaultButton.height + m.gutter * 2)
@@ -463,28 +466,24 @@ struct GameView: View {
                 // vrij om op te mikken.
                 CoachBubbleView(
                     text: String(localized: "Tik op een vakje in de zee van de ander om te schieten."),
-                    icon: "hand.tap.fill",
                     onDismiss: hideCoachBubble
                 )
                 .padding(.bottom, m.gutter * 2)
             case .miss:
                 CoachBubbleView(
                     text: String(localized: "Mis! Nu is de ander aan de beurt."),
-                    icon: "drop.fill",
                     onDismiss: hideCoachBubble
                 )
                 .padding(.bottom, m.gutter * 2)
             case .hit:
                 CoachBubbleView(
                     text: String(localized: "Raak! Je mag meteen nog een keer schieten."),
-                    icon: "flame.fill",
                     onDismiss: hideCoachBubble
                 )
                 .padding(.bottom, m.gutter * 2)
             case .salvo:
                 CoachBubbleView(
                     text: String(localized: "Bij Salvo schiet je zo vaak als je nog boten hebt. Daarna is de ander aan de beurt."),
-                    icon: "burst.fill",
                     onDismiss: hideCoachBubble
                 )
                 .padding(.bottom, m.gutter * 2)

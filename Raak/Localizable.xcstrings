@@ -1208,22 +1208,6 @@
         }
       }
     },
-    "Een zeilbootje en een vizier": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A little sailboat and a target"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un petit voilier et une cible"
-          }
-        }
-      }
-    },
     "Eenmalig · geen abonnement": {
       "localizations": {
         "en": {
@@ -2863,6 +2847,22 @@
         }
       }
     },
+    "Okki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okki"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okki"
+          }
+        }
+      }
+    },
     "Oké": {
       "localizations": {
         "en": {
@@ -4129,18 +4129,18 @@
         }
       }
     },
-    "Tik om een schot te lossen": {
+    "Tik om Okki te laten juichen": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to fire a shot"
+            "value": "Tap to make Okki cheer"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touche pour tirer"
+            "value": "Touche pour faire applaudir Okki"
           }
         }
       }
